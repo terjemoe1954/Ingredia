@@ -133,6 +133,7 @@ struct ProviderProductRecord: Equatable {
     let ingredientsText: String
     let allergens: [String]
     let traces: [String]
+    let declaredAbsentAllergens: [String]?
     let categoryLabels: [String]
     let imageURLString: String?
     let lastModifiedAt: Date?
@@ -147,6 +148,7 @@ struct ProviderProductRecord: Equatable {
         ingredientsText: String,
         allergens: [String],
         traces: [String],
+        declaredAbsentAllergens: [String]? = nil,
         categoryLabels: [String],
         imageURLString: String?,
         lastModifiedAt: Date?
@@ -160,6 +162,7 @@ struct ProviderProductRecord: Equatable {
         self.ingredientsText = ingredientsText
         self.allergens = allergens
         self.traces = traces
+        self.declaredAbsentAllergens = declaredAbsentAllergens
         self.categoryLabels = categoryLabels
         self.imageURLString = imageURLString
         self.lastModifiedAt = lastModifiedAt
@@ -178,6 +181,7 @@ extension ProviderProductRecord {
             ingredientsText: ingredientsText,
             allergens: allergens,
             traces: traces,
+            declaredAbsentAllergens: declaredAbsentAllergens,
             categoryLabels: categoryLabels,
             imageURLString: ProductDataCompleteness.normalizedHTTPURLString(imageURLString),
             lastModifiedAt: lastModifiedAt,
@@ -198,6 +202,7 @@ extension ScannedProduct {
             ingredientsText: ingredientsText,
             allergens: allergens,
             traces: traces,
+            declaredAbsentAllergens: declaredAbsentAllergens,
             categoryLabels: categoryLabels,
             imageURLString: ProductDataCompleteness.normalizedHTTPURLString(imageURLString),
             lastModifiedAt: lastModifiedAt
@@ -221,4 +226,29 @@ protocol ProductDataProvider {
         limitPerCategory: Int,
         maxResults: Int
     ) async throws -> [ProviderProductRecord]
+
+    func fetchAlternativeCandidateRecords(
+        categoryNames: [String],
+        excludingBarcode barcode: String,
+        limitPerCategory: Int,
+        maxResults: Int,
+        needsMoreCandidates: ([ProviderProductRecord]) -> Bool
+    ) async throws -> [ProviderProductRecord]
+}
+
+extension ProductDataProvider {
+    func fetchAlternativeCandidateRecords(
+        categoryNames: [String],
+        excludingBarcode barcode: String,
+        limitPerCategory: Int,
+        maxResults: Int,
+        needsMoreCandidates: ([ProviderProductRecord]) -> Bool
+    ) async throws -> [ProviderProductRecord] {
+        try await fetchAlternativeCandidateRecords(
+            categoryNames: categoryNames,
+            excludingBarcode: barcode,
+            limitPerCategory: limitPerCategory,
+            maxResults: maxResults
+        )
+    }
 }

@@ -116,7 +116,7 @@ struct IngrediaTests {
     @Test
     func safetyAnalyzerMatchesIngredientKeywordsAsWholeTokens() {
         let profile = UserProfile(allergenIDs: ["eggs"], rejectMayContain: true)
-        let compatible = makeProduct(ingredientsText: "Vegetable oil, salt")
+        let compatible = makeProduct(ingredientsText: "Vegetable oil, salt, milk powder", allergens: ["milk"])
         let avoid = makeProduct(ingredientsText: "Sugar, egg powder")
 
         let compatibleResult = SafetyAnalyzer.analyze(product: compatible, profile: profile)
@@ -129,12 +129,37 @@ struct IngrediaTests {
     @Test
     func safetyAnalyzerDoesNotMatchGlutenFreeAsGlutenIngredient() {
         let profile = UserProfile(allergenIDs: ["gluten"], rejectMayContain: true)
-        let product = makeProduct(ingredientsText: "Glutenfri hvetestivelse, vann, glutenfri maltekstrakt (bygg), fiber")
+        let product = makeProduct(ingredientsText: "Glutenfri hvetestivelse, vann, glutenfri maltekstrakt (bygg), fiber", traces: ["milk"])
 
         let result = SafetyAnalyzer.analyze(product: product, profile: profile)
 
         #expect(result.level == .compatible)
         #expect(result.findings.isEmpty)
+    }
+
+    @Test
+    func safetyAnalyzerMatchesLettmelkWithoutAllergenTags() {
+        let profile = UserProfile(allergenIDs: ["milk"], rejectMayContain: true)
+        let result = SafetyAnalyzer.analyze(product: makeProduct(ingredientsText: "lettmelk"), profile: profile)
+        #expect(result.level == .avoid)
+    }
+
+    @Test(arguments: ["lait", "fr:lait"])
+    func safetyAnalyzerMatchesFrenchMilkTraceUsingProfilePreference(_ trace: String) {
+        let product = makeProduct(ingredientsText: "Cocoa and sugar", traces: [trace])
+        let strict = UserProfile(allergenIDs: ["milk"], rejectMayContain: true)
+        let acceptsTraces = UserProfile(allergenIDs: ["milk"], rejectMayContain: false)
+        #expect(SafetyAnalyzer.analyze(product: product, profile: strict).level == .avoid)
+        #expect(SafetyAnalyzer.analyze(product: product, profile: acceptsTraces).level == .caution)
+    }
+
+    @Test
+    func safetyAnalyzerShowsUncertaintyWhenWarningTagsAreMissing() {
+        let profile = UserProfile(allergenIDs: ["milk", "sesame-seeds"], rejectMayContain: true)
+        let product = makeProduct(ingredientsText: "Hvetemel, vann, gjær")
+        let result = SafetyAnalyzer.analyze(product: product, profile: profile, language: .norwegian)
+        #expect(result.level == .unknown)
+        #expect(result.note == AppText.text(.incompleteAllergenDataForAssessment, language: .norwegian))
     }
 
     @Test
@@ -546,13 +571,45 @@ struct IngrediaTests {
     }
 
     @Test
+    func norwegianSubstituteSearchUsesProductTypeAndProfile() {
+        let milk = UserProfile(allergenIDs: ["milk"], rejectMayContain: true)
+        let nuts = UserProfile(allergenIDs: ["nuts"], rejectMayContain: true)
+        let milkSearch = NorwegianSubstituteSearch(source: makeProduct(name: "TINE Lettmelk"), profile: milk)
+        let spreadSearch = NorwegianSubstituteSearch(source: makeProduct(name: "Nugatti Original"), profile: nuts)
+        let chocolateSearch = NorwegianSubstituteSearch(source: makeProduct(name: "Freia Melkesjokolade"), profile: milk)
+
+        #expect(milkSearch?.matches(makeProduct(categoryLabels: ["Plant-based milk alternatives"])) == true)
+        #expect(milkSearch?.matches(makeProduct(categoryLabels: ["Milks", "Cow milks"])) == false)
+        #expect(spreadSearch?.matches(makeProduct(categoryLabels: ["Chocolate spreads"])) == true)
+        #expect(spreadSearch?.matches(makeProduct(categoryLabels: ["Chocolate spreads", "Hazelnut spreads"])) == false)
+        #expect(chocolateSearch?.matches(makeProduct(categoryLabels: ["Dark chocolates"])) == true)
+        #expect(chocolateSearch?.matches(makeProduct(name: "Melkesjokolade", categoryLabels: ["Dark chocolates"])) == false)
+        #expect(chocolateSearch?.matches(makeProduct(categoryLabels: ["Confectioneries"])) == false)
+        #expect(spreadSearch?.matches(makeProduct(name: "Jordbærsyltetøy", categoryLabels: ["Sweet spreads"])) == false)
+        #expect(NorwegianSubstituteSearch(source: makeProduct(name: "TINE Lettmelk"), profile: nuts) == nil)
+    }
+
+    @Test
+    func norwegianFallbackFindsBreadTypeFromProductNameAndPrioritizesGlutenFreeBread() {
+        let profile = UserProfile(allergenIDs: ["gluten"], rejectMayContain: true)
+        let type = NorwegianProductType.inferred(from: "Kneipp Brød 750g First Price")
+        #expect(type == .bread)
+        #expect(type?.searchCategories(for: profile) == ["Gluten-free breads", "Breads"])
+        #expect(type?.matches(makeProduct(name: "Glutenfritt grovbrød"), profile: profile) == true)
+        #expect(type?.matches(makeProduct(name: "Glutenfritt knekkebrød", categoryLabels: ["Breads", "Crispbreads"]), profile: profile) == false)
+        #expect(type?.matches(makeProduct(name: "Glutenfri brødmiks", categoryLabels: ["Breads"]), profile: profile) == false)
+        #expect(type?.matches(makeProduct(name: "Grovbrød for store og små superhelter", categoryLabels: ["Breads"]), profile: profile) == false)
+        #expect(NorwegianProductType.inferred(from: "First Price 750g") == nil)
+    }
+
+    @Test
     func alternativeProductServiceChoosesMostSpecificCategoriesFirst() {
         let product = makeProduct(
             categoryLabels: [
                 "Snacks",
                 "Chocolate bars",
+                "Bars",
                 "Dark chocolate bars",
-                "Long  spaced",
                 "  ",
                 "Chocolate bars",
                 " chocolate bars "
@@ -561,7 +618,37 @@ struct IngrediaTests {
 
         let categories = AlternativeProductService.categoryCandidates(for: product)
 
-        #expect(categories == ["Dark chocolate bars", "Chocolate bars", "Snacks"])
+        #expect(categories == ["Dark chocolate bars", "Bars", "Chocolate bars"])
+    }
+
+    @Test
+    func alternativePaginationContinuesWhenCompleteProductsConflictWithProfile() {
+        let profile = UserProfile(allergenIDs: ["milk"], rejectMayContain: true)
+        let categories = ["Snacks", "Chocolate bars"]
+        let source = makeProduct(categoryLabels: categories)
+        let conflicts = (1...4).map {
+            makeProduct(
+                barcode: "conflict-\($0)",
+                ingredientsText: "Milk and cocoa",
+                allergens: ["milk"],
+                categoryLabels: categories
+            ).providerRecord()
+        }
+        let compatible = (1...3).map {
+            makeProduct(
+                barcode: "compatible-\($0)",
+                ingredientsText: "Cocoa and sugar",
+                allergens: ["soybeans"],
+                categoryLabels: categories
+            ).providerRecord()
+        }
+
+        #expect(AlternativeProductService.needsMoreCandidates(
+            conflicts, source: source, profile: profile, language: .english
+        ))
+        #expect(!AlternativeProductService.needsMoreCandidates(
+            conflicts + compatible, source: source, profile: profile, language: .english
+        ))
     }
 
     @Test
@@ -2137,3 +2224,79 @@ private struct MockProductDataProvider: ProductDataProvider {
         return Array(alternativeRecords.prefix(maxResults))
     }
 }
+
+#if DEBUG
+extension IngrediaTests {
+    @Test(arguments: [false, true])
+    func kassalappReserveHandles503ForNugattiAndFreia(_ partialResponse: Bool) async throws {
+        let scenarios = [
+            ("7021010001057", "Nugatti", "nuts", "notter", "7039010540247", "Sjokade 450g", "Sjokoladepålegg"),
+            ("7040110569908", "Freia Melkesjokolade", "milk", "melk", "5013092000587", "Sofree Sjokolade 72% Melkefri uten Sukker", "Sjokolade")
+        ]
+        for (barcode, name, allergen, providerAllergen, expectedBarcode, expectedName, category) in scenarios {
+            var requests = 0
+            let reserve = KassalappAlternativeService(apiKey: "simulator-test-key", transport: { request in
+                requests += 1
+                #expect(request.value(forHTTPHeaderField: "Authorization") == "Bearer simulator-test-key")
+                #expect(request.url?.host == "kassal.app")
+                let rows = [(expectedBarcode, "NO"), ("1111111111111", "MAY_CONTAIN"),
+                            ("2222222222222", "UNKNOWN"), ("3333333333333", "YES")]
+                    .map { code, status -> [String: Any] in
+                        [
+                            "ean": code, "name": expectedName, "ingredients": "Kakaomasse, sukker, soyalecitin",
+                            "category": [["name": category]],
+                            "allergens": [
+                                ["code": providerAllergen, "contains": status]
+                            ]
+                        ]
+                    }
+                let data = try JSONSerialization.data(withJSONObject: ["data": rows])
+                let url = try #require(request.url)
+                let http = try #require(HTTPURLResponse(url: url, statusCode: 200, httpVersion: nil, headerFields: nil))
+                return (data, http)
+            })
+            let service = AlternativeProductService(primary: { _, _, _, _, onUnavailable in
+                if partialResponse {
+                    onUnavailable()
+                    return []
+                }
+                throw OpenFoodFactsService.mapHTTPStatus(503)
+            }, kassalapp: reserve)
+            let profile = UserProfile(allergenIDs: [allergen], rejectMayContain: true)
+            let source = makeProduct(barcode: barcode, name: name, allergens: [allergen])
+            let result = try await service.alternatives(for: source, profile: profile, language: .norwegian)
+            guard case .results(let alternatives) = result else {
+                Issue.record("Expected Kassalapp results for \(name)")
+                continue
+            }
+            #expect(requests > 0)
+            #expect(alternatives.map(\.product.barcode) == [expectedBarcode])
+            #expect(alternatives.first?.product.sourceProviderName == "Kassalapp")
+            #expect(alternatives.first?.assessment.result.level == .compatible)
+            if let alternative = alternatives.first {
+                let saved = alternative.product.copyForStorage()
+                let anotherProfile = UserProfile(allergenIDs: [allergen, "eggs"], rejectMayContain: true)
+                #expect(SafetyAnalyzer.analyze(product: saved, profile: anotherProfile).level == .unknown)
+                saved.traces.append(allergen)
+                #expect(SafetyAnalyzer.analyze(product: saved, profile: profile).level == .avoid)
+            }
+        }
+    }
+
+    @Test
+    func kassalappDoesNotRunWhenOpenFoodFactsReturns500() async {
+        let reserve = KassalappAlternativeService(apiKey: "simulator-test-key", transport: { _ in
+            Issue.record("Kassalapp must only run on HTTP 503")
+            throw URLError(.badServerResponse)
+        })
+        let service = AlternativeProductService(primary: { _, _, _, _, _ in
+            throw OpenFoodFactsService.mapHTTPStatus(500)
+        }, kassalapp: reserve)
+        let source = makeProduct(name: "Nugatti", allergens: ["nuts"])
+        let profile = UserProfile(allergenIDs: ["nuts"], rejectMayContain: true)
+        await #expect(throws: ProductLookupError.serverIssue) {
+            try await service.alternatives(for: source, profile: profile)
+        }
+    }
+}
+#endif

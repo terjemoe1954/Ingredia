@@ -134,6 +134,22 @@ struct SafetyAnalyzer {
             )
         }
 
+        let hasEnoughAllergenData: Bool
+        if product.sourceProviderIDs.contains("kassalapp") {
+            let declaredAbsent = Set(product.declaredAbsentAllergens ?? [])
+            hasEnoughAllergenData = profile.allergenIDs.allSatisfy { declaredAbsent.contains($0) }
+        } else {
+            hasEnoughAllergenData = !allergenTags.isEmpty || !traceTags.isEmpty
+        }
+
+        if !profile.allergenIDs.isEmpty, ingredientText.isEmpty || !hasEnoughAllergenData {
+            return SafetyResult(
+                level: .unknown,
+                findings: [],
+                note: AppText.text(.incompleteAllergenDataForAssessment, language: language)
+            )
+        }
+
         return SafetyResult(
             level: .compatible,
             findings: [],
@@ -143,7 +159,7 @@ struct SafetyAnalyzer {
 
     private static func tag(_ tag: String, matches allergenID: String) -> Bool {
         let aliases: [String: [String]] = [
-            "milk": ["milk", "melk"],
+            "milk": ["milk", "melk", "lait", "fr:lait"],
             "gluten": ["gluten", "wheat", "hvete"],
             "peanuts": ["peanuts", "peanut", "peanøtter"],
             "nuts": ["nuts", "tree-nuts", "nøtter"],

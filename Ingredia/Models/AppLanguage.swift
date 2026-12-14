@@ -93,6 +93,8 @@ enum AppTextKey {
     case ingredients
     case registeredAllergens
     case mayContainTracesOf
+    case declaredAbsentAllergens
+    case allergenInformationNotReported
     case advisoryDisclaimer
     case noImageAvailable
     case done
@@ -123,6 +125,12 @@ enum AppTextKey {
     case version
     case build
     case dataSources
+    case kassalappKey
+    case kassalappKeyStored
+    case kassalappKeySave
+    case kassalappKeyRemove
+    case kassalappKeyError
+    case kassalappSimulate
     case dataSourcesDescription
     case dataSourceActive
     case dataSourceInactive
@@ -177,6 +185,7 @@ enum AppTextKey {
     case safetyAvoid
     case safetyUnknown
     case createProfileForAssessment
+    case incompleteAllergenDataForAssessment
     case missingProductDataForAssessment
     case registeredAsIngredient
     case registeredAsTrace
@@ -285,6 +294,8 @@ enum AppText {
         case .importantToCheck: "Viktig å kontrollere"
         case .ingredients: "Ingredienser"
         case .registeredAllergens: "Registrerte allergener"
+        case .declaredAbsentAllergens: "Oppgitt som fraværende"
+        case .allergenInformationNotReported: "Ikke oppgitt"
         case .mayContainTracesOf: "Kan inneholde spor av"
         case .advisoryDisclaimer: "Ingredia kan redusere tiden det tar å finne relevant informasjon, men erstatter ikke etiketten, produsentinformasjon eller medisinsk rådgivning."
         case .noImageAvailable: "Ingen bilde tilgjengelig"
@@ -315,6 +326,12 @@ enum AppText {
         case .appInformation: "Appinformasjon"
         case .version: "Versjon"
         case .build: "Build"
+        case .kassalappKey: "Kassalapp API-nøkkel"
+        case .kassalappKeyStored: "Nøkkel lagret på denne enheten"
+        case .kassalappKeySave: "Lagre nøkkel"
+        case .kassalappKeyRemove: "Fjern lagret nøkkel"
+        case .kassalappKeyError: "Kunne ikke åpne nøkkelringen. Prøv igjen."
+        case .kassalappSimulate: "Simuler HTTP 503 i alternativsøket"
         case .dataSources: "Datakilder"
         case .dataSourcesDescription: "Se hvilke kilder som er aktive for produktsøk og alternative varer."
         case .dataSourceActive: "Aktiv"
@@ -370,6 +387,7 @@ enum AppText {
         case .safetyAvoid: "Ikke anbefalt"
         case .safetyUnknown: "For lite informasjon"
         case .createProfileForAssessment: "Opprett en profil for å få en personlig vurdering."
+        case .incompleteAllergenDataForAssessment: "Opplysningene om ingredienser, allergener eller spor er ufullstendige. Sjekk emballasjen."
         case .missingProductDataForAssessment: "Produktet mangler nok ingrediens- og allergeninformasjon til en vurdering."
         case .registeredAsIngredient: "Registrert som ingrediens/allergen."
         case .registeredAsTrace: "Registrert som mulig spor/krysskontaminering."
@@ -467,6 +485,8 @@ enum AppText {
         case .importantToCheck: "Important to check"
         case .ingredients: "Ingredients"
         case .registeredAllergens: "Registered allergens"
+        case .declaredAbsentAllergens: "Declared absent"
+        case .allergenInformationNotReported: "Not reported"
         case .mayContainTracesOf: "May contain traces of"
         case .advisoryDisclaimer: "Ingredia can reduce the time it takes to find relevant information, but it does not replace the label, manufacturer information, or medical advice."
         case .noImageAvailable: "No image available"
@@ -497,6 +517,12 @@ enum AppText {
         case .appInformation: "App Information"
         case .version: "Version"
         case .build: "Build"
+        case .kassalappKey: "Kassalapp API key"
+        case .kassalappKeyStored: "Key saved on this device"
+        case .kassalappKeySave: "Save key"
+        case .kassalappKeyRemove: "Remove saved key"
+        case .kassalappKeyError: "Could not access Keychain. Try again."
+        case .kassalappSimulate: "Simulate HTTP 503 in alternative search"
         case .dataSources: "Data Sources"
         case .dataSourcesDescription: "See which sources are active for product lookup and alternative suggestions."
         case .dataSourceActive: "Active"
@@ -552,6 +578,7 @@ enum AppText {
         case .safetyAvoid: "Not recommended"
         case .safetyUnknown: "Too little information"
         case .createProfileForAssessment: "Create a profile to get a personal assessment."
+        case .incompleteAllergenDataForAssessment: "Ingredient, allergen or trace information is incomplete. Check the packaging."
         case .missingProductDataForAssessment: "The product lacks enough ingredient and allergen information for an assessment."
         case .registeredAsIngredient: "Registered as an ingredient/allergen."
         case .registeredAsTrace: "Registered as a possible trace/cross-contamination warning."
@@ -649,6 +676,8 @@ enum AppText {
         case .importantToCheck: "สิ่งสำคัญที่ต้องตรวจสอบ"
         case .ingredients: "ส่วนผสม"
         case .registeredAllergens: "สารก่อภูมิแพ้ที่ระบุไว้"
+        case .declaredAbsentAllergens: "ระบุว่าไม่มี"
+        case .allergenInformationNotReported: "ไม่ระบุ"
         case .mayContainTracesOf: "อาจมีร่องรอยของ"
         case .advisoryDisclaimer: "Ingredia ช่วยลดเวลาที่ใช้ในการค้นหาข้อมูลที่เกี่ยวข้องได้ แต่ไม่สามารถทดแทนฉลากสินค้า ข้อมูลจากผู้ผลิต หรือคำแนะนำทางการแพทย์ได้"
         case .noImageAvailable: "ไม่มีรูปภาพ"
@@ -679,6 +708,12 @@ enum AppText {
         case .appInformation: "ข้อมูลแอป"
         case .version: "เวอร์ชัน"
         case .build: "บิลด์"
+        case .kassalappKey: "คีย์ API ของ Kassalapp"
+        case .kassalappKeyStored: "บันทึกคีย์บนอุปกรณ์นี้แล้ว"
+        case .kassalappKeySave: "บันทึกคีย์"
+        case .kassalappKeyRemove: "ลบคีย์ที่บันทึกไว้"
+        case .kassalappKeyError: "ไม่สามารถเข้าถึงพวงกุญแจได้ โปรดลองใหม่"
+        case .kassalappSimulate: "จำลอง HTTP 503 ในการค้นหาสินค้าทางเลือก"
         case .dataSources: "แหล่งข้อมูล"
         case .dataSourcesDescription: "ดูว่าแหล่งข้อมูลใดกำลังใช้งานสำหรับการค้นหาสินค้าและสินค้าแนะนำ"
         case .dataSourceActive: "เปิดใช้งาน"
@@ -734,6 +769,7 @@ enum AppText {
         case .safetyAvoid: "ไม่แนะนำ"
         case .safetyUnknown: "ข้อมูลไม่เพียงพอ"
         case .createProfileForAssessment: "สร้างโปรไฟล์เพื่อรับการประเมินเฉพาะบุคคล"
+        case .incompleteAllergenDataForAssessment: "ข้อมูลส่วนผสม สารก่อภูมิแพ้ หรือสารที่อาจปนเปื้อนยังไม่ครบถ้วน โปรดตรวจสอบฉลากบนบรรจุภัณฑ์"
         case .missingProductDataForAssessment: "สินค้านี้มีข้อมูลส่วนผสมและสารก่อภูมิแพ้ไม่เพียงพอสำหรับการประเมิน"
         case .registeredAsIngredient: "ระบุว่าเป็นส่วนผสม/สารก่อภูมิแพ้"
         case .registeredAsTrace: "ระบุว่าอาจมีร่องรอยหรือการปนเปื้อนข้าม"

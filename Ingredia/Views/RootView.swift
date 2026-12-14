@@ -6,6 +6,12 @@ struct RootView: View {
 
     var body: some View {
         TabView {
+            #if INGREDIA_GLASSES_INTERNAL
+            SmartGlassesTestView()
+                .tabItem {
+                    Label(AppText.glasses(.title, language: language), systemImage: "eyeglasses")
+                }
+            #endif
             HomeView()
                 .tabItem {
                     Label(AppText.text(.tabScan, language: language), systemImage: "barcode.viewfinder")

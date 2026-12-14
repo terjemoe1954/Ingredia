@@ -14,6 +14,7 @@ final class AlternativeProductCacheStore {
         let ingredientsText: String
         let allergens: [String]
         let traces: [String]
+        let declaredAbsentAllergens: [String]?
         let categoryLabels: [String]
         let imageURLString: String?
         let lastModifiedAt: Date?
@@ -28,6 +29,7 @@ final class AlternativeProductCacheStore {
             ingredientsText = product.ingredientsText
             allergens = product.allergens
             traces = product.traces
+            declaredAbsentAllergens = product.declaredAbsentAllergens
             categoryLabels = product.categoryLabels
             imageURLString = product.imageURLString
             lastModifiedAt = product.lastModifiedAt
@@ -44,6 +46,7 @@ final class AlternativeProductCacheStore {
                 ingredientsText: ingredientsText,
                 allergens: allergens,
                 traces: traces,
+                declaredAbsentAllergens: declaredAbsentAllergens,
                 categoryLabels: categoryLabels,
                 imageURLString: imageURLString,
                 lastModifiedAt: lastModifiedAt

@@ -20,6 +20,7 @@ struct OFFProduct: Decodable {
     let allergensTags: [String]?
     let tracesTags: [String]?
     let categoriesTagsEN: [String]?
+    let countriesTags: [String]?
     let imageFrontSmallURL: String?
     let lastModifiedTimestamp: Int?
 
@@ -31,6 +32,7 @@ struct OFFProduct: Decodable {
         case allergensTags = "allergens_tags"
         case tracesTags = "traces_tags"
         case categoriesTagsEN = "categories_tags_en"
+        case countriesTags = "countries_tags"
         case imageFrontSmallURL = "image_front_small_url"
         case lastModifiedTimestamp = "last_modified_t"
     }
@@ -38,6 +40,7 @@ struct OFFProduct: Decodable {
 
 struct OFFSearchResponse: Decodable {
     let products: [OFFProduct]
+    let count: Int?
 }
 
 enum ProductLookupError: LocalizedError {
@@ -47,6 +50,7 @@ enum ProductLookupError: LocalizedError {
     case offline
     case timedOut
     case serverIssue
+    case serviceUnavailable
     case dataSourceUnauthorized
 
     var errorDescription: String? {
@@ -65,7 +69,7 @@ enum ProductLookupError: LocalizedError {
             return AppText.text(.productLookupOffline, language: language)
         case .timedOut:
             return AppText.text(.productLookupTimedOut, language: language)
-        case .serverIssue:
+        case .serverIssue, .serviceUnavailable:
             return AppText.text(.productLookupServerIssue, language: language)
         case .dataSourceUnauthorized:
             return AppText.text(.productLookupDataSourceUnauthorized, language: language)
@@ -138,9 +142,60 @@ final class OpenFoodFactsService: ProductDataProvider {
         limitPerCategory: Int,
         maxResults: Int
     ) async throws -> [ProviderProductRecord] {
+        try await fetchAlternativeCandidateRecords(
+            categoryNames: categoryNames,
+            excludingBarcode: barcode,
+            limitPerCategory: limitPerCategory,
+            maxResults: maxResults,
+            needsMoreCandidates: { Self.shouldFetchAdditionalPage(from: $0) }
+        )
+    }
+
+    func fetchAlternativeCandidateRecords(
+        categoryNames: [String],
+        excludingBarcode barcode: String,
+        limitPerCategory: Int,
+        maxResults: Int,
+        needsMoreCandidates: ([ProviderProductRecord]) -> Bool
+    ) async throws -> [ProviderProductRecord] {
+        try await searchAlternativeCandidates(
+            categoryNames: categoryNames,
+            excludingBarcode: barcode,
+            limitPerCategory: limitPerCategory,
+            maxResults: maxResults,
+            needsMoreCandidates: needsMoreCandidates
+        )
+    }
+
+    func fetchNorwegianAlternativeCandidates(
+        categoryNames: [String],
+        excludingBarcode barcode: String,
+        onUnavailable: () -> Void = {},
+        needsMoreCandidates: ([ProviderProductRecord]) -> Bool
+    ) async throws -> [ScannedProduct] {
+        try await searchAlternativeCandidates(
+            categoryNames: categoryNames,
+            excludingBarcode: barcode,
+            limitPerCategory: 12,
+            maxResults: 48,
+            country: "en:norway",
+            onUnavailable: onUnavailable,
+            needsMoreCandidates: needsMoreCandidates
+        ).map { $0.asScannedProduct() }
+    }
+
+    private func searchAlternativeCandidates(
+        categoryNames: [String],
+        excludingBarcode barcode: String,
+        limitPerCategory: Int,
+        maxResults: Int,
+        country: String? = nil,
+        onUnavailable: () -> Void = {},
+        needsMoreCandidates: ([ProviderProductRecord]) -> Bool
+    ) async throws -> [ProviderProductRecord] {
         let cleanCategories = Self.normalizedCategories(categoryNames)
 
-        guard !cleanCategories.isEmpty else {
+        guard !cleanCategories.isEmpty, maxResults > 0 else {
             return []
         }
 
@@ -149,36 +204,30 @@ final class OpenFoodFactsService: ProductDataProvider {
         var lastError: Error?
 
         for categoryName in cleanCategories {
-            var categoryProducts: [ProviderProductRecord] = []
-
-            do {
-                let firstPage = try await fetchAlternativeCandidatesPage(
-                    categoryName: categoryName,
-                    excludingBarcode: barcode,
-                    page: 1,
-                    limit: limitPerCategory
-                )
-                categoryProducts.append(contentsOf: firstPage)
-
-                if Self.shouldFetchAdditionalPage(from: firstPage) {
-                    let secondPage = try await fetchAlternativeCandidatesPage(
+            for page in 1...2 {
+                try Task.checkCancellation()
+                do {
+                    let records = try await fetchAlternativeCandidatesPage(
                         categoryName: categoryName,
                         excludingBarcode: barcode,
-                        page: 2,
-                        limit: limitPerCategory
+                        page: page,
+                        limit: limitPerCategory,
+                        country: country
                     )
-                    categoryProducts.append(contentsOf: secondPage)
-                }
-            } catch {
-                lastError = error
-            }
-
-            for product in categoryProducts {
-                guard seenBarcodes.insert(product.barcode).inserted else { continue }
-                results.append(product)
-
-                if results.count >= maxResults {
-                    return results
+                    results.append(contentsOf: records.products.filter { seenBarcodes.insert($0.barcode).inserted })
+                    if results.count >= maxResults {
+                        return Array(results.prefix(maxResults))
+                    }
+                    guard needsMoreCandidates(results) else {
+                        return results
+                    }
+                    // A short page can still contain filtered-out records. Use the API's page metadata.
+                    guard records.hasNextPage else { break }
+                } catch {
+                    try Task.checkCancellation()
+                    if case ProductLookupError.serviceUnavailable = error { onUnavailable() }
+                    lastError = error
+                    break
                 }
             }
         }
@@ -202,16 +251,24 @@ final class OpenFoodFactsService: ProductDataProvider {
         categoryName: String,
         excludingBarcode barcode: String,
         page: Int,
-        limit: Int
-    ) async throws -> [ProviderProductRecord] {
-        try await fetchAlternativeCandidates(
-            queryItems: [
-                URLQueryItem(name: "categories_tags_en", value: categoryName),
-                URLQueryItem(name: "sort_by", value: "popularity_key"),
-                URLQueryItem(name: "page", value: String(page)),
-                URLQueryItem(name: "page_size", value: String(limit))
-            ],
-            excludingBarcode: barcode
+        limit: Int,
+        country: String?
+    ) async throws -> (products: [ProviderProductRecord], hasNextPage: Bool) {
+        var queryItems = [
+            URLQueryItem(name: "categories_tags_en", value: categoryName),
+            URLQueryItem(name: "sort_by", value: "popularity_key"),
+            URLQueryItem(name: "page", value: String(page)),
+            URLQueryItem(name: "page_size", value: String(limit))
+        ]
+        if let country {
+            queryItems.append(URLQueryItem(name: "countries_tags", value: country))
+        }
+        return try await fetchAlternativeCandidates(
+            queryItems: queryItems,
+            excludingBarcode: barcode,
+            page: page,
+            limit: limit,
+            requiredCountry: country
         )
     }
 
@@ -232,24 +289,32 @@ final class OpenFoodFactsService: ProductDataProvider {
 
     private func fetchAlternativeCandidates(
         queryItems: [URLQueryItem],
-        excludingBarcode barcode: String
-    ) async throws -> [ProviderProductRecord] {
+        excludingBarcode barcode: String,
+        page: Int,
+        limit: Int,
+        requiredCountry: String?
+    ) async throws -> (products: [ProviderProductRecord], hasNextPage: Bool) {
         let excludedBarcode = Self.normalizedBarcode(barcode)
         var components = URLComponents()
         components.scheme = "https"
         components.host = "world.openfoodfacts.org"
         components.path = "/api/v2/search"
+        let countryField = requiredCountry == nil ? "" : ",countries_tags"
         components.queryItems = queryItems + [
             URLQueryItem(
                 name: "fields",
-                value: "code,product_name,brands,ingredients_text,allergens_tags,traces_tags,categories_tags_en,image_front_small_url,last_modified_t"
+                value: "code,product_name,brands,ingredients_text,allergens_tags,traces_tags,categories_tags_en,image_front_small_url,last_modified_t\(countryField)"
             )
         ]
 
         let decoded: OFFSearchResponse = try await Self.fetch(url: components.url)
-        return decoded.products.compactMap { product in
+        let products = decoded.products.compactMap { product -> ProviderProductRecord? in
             guard let barcode = Self.validSearchBarcode(product.code),
                   barcode != excludedBarcode else {
+                return nil
+            }
+
+            if let requiredCountry, product.countriesTags?.contains(requiredCountry) != true {
                 return nil
             }
 
@@ -259,6 +324,8 @@ final class OpenFoodFactsService: ProductDataProvider {
                 providerID: providerID
             )
         }
+        let hasNextPage = decoded.count.map { $0 > page * limit } ?? (decoded.products.count >= limit)
+        return (products, hasNextPage)
     }
 
     private static func fetch<Response: Decodable>(url: URL?) async throws -> Response {
@@ -371,6 +438,8 @@ final class OpenFoodFactsService: ProductDataProvider {
             return .productNotFound
         case 408:
             return .timedOut
+        case 503:
+            return .serviceUnavailable
         case 429, 500...599:
             return .serverIssue
         default:

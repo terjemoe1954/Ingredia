@@ -6,7 +6,25 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		2AF656B3A9F410DDA97EA172 /* MWDATCamera in Frameworks */ = {isa = PBXBuildFile; productRef = 78313C8971E5A768964401D2 /* MWDATCamera */; };
+		471BD0AC175772BE0F5E5536 /* MWDATMockDevice in Frameworks */ = {isa = PBXBuildFile; productRef = 7C754F28FA03A9D805B61964 /* MWDATMockDevice */; };
+		A3006E97D3D66AEF820749BD /* MWDATMockDevice in Frameworks */ = {isa = PBXBuildFile; productRef = 7C754F28FA03A9D805B61964 /* MWDATMockDevice */; };
+		B97846F2DE5CEC83420ECD05 /* MWDATCore in Frameworks */ = {isa = PBXBuildFile; productRef = 7AB907662A2D10A2F048CD37 /* MWDATCore */; };
+		D8C031FC9A515E1CD6DE04F8 /* MWDATCore in Frameworks */ = {isa = PBXBuildFile; productRef = 8AAC46AF55E1C11821ADA964 /* MWDATCore */; };
+		E154182A086BB1C82FEC01E1 /* MWDATCamera in Frameworks */ = {isa = PBXBuildFile; productRef = FF474F64AC16B0AC3E3DE5E8 /* MWDATCamera */; };
+		ED727DC8706C8F49AEB47AA2 /* MWDATCamera in Frameworks */ = {isa = PBXBuildFile; productRef = 78313C8971E5A768964401D2 /* MWDATCamera */; };
+		FC09698B92A4DCF041D37143 /* MWDATCore in Frameworks */ = {isa = PBXBuildFile; productRef = 7AB907662A2D10A2F048CD37 /* MWDATCore */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
+		293DB1FB589EBB7DA7FE2532 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A809A7A9304011AB00FA41AC /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A8BAE7D530CFB1A5004988CF;
+			remoteInfo = IngrediaMetaInternal;
+		};
 		A809A82630401F4A00FA41AC /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = A809A7A9304011AB00FA41AC /* Project object */;
@@ -19,7 +37,29 @@
 /* Begin PBXFileReference section */
 		A809A7B1304011AB00FA41AC /* Ingredia.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Ingredia.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A809A82230401F4A00FA41AC /* IngrediaTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = IngrediaTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		A80F500E30CFBB69002DA826 /* IngrediaGlassesPilot.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = IngrediaGlassesPilot.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A8BAE7D630CFB1A5004988CF /* IngrediaMetaInternal.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = IngrediaMetaInternal.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A8BAE7E630CFB1B2004988CF /* IngrediaMetaTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = IngrediaMetaTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		64D773C172D4EDC25738E206 /* Exceptions for "MetaIntegration" folder in "IngrediaGlassesPilot" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+				Resources/TestBlank.mp4,
+				Resources/TestEAN13.mp4,
+			);
+			target = A80F500D30CFBB69002DA826 /* IngrediaGlassesPilot */;
+		};
+		DE9A6FA624FBE1FDDF4ABBB5 /* Exceptions for "MetaIntegration" folder in "IngrediaMetaInternal" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = A8BAE7D530CFB1A5004988CF /* IngrediaMetaInternal */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		A809A7B3304011AB00FA41AC /* Ingredia */ = {
@@ -30,6 +70,25 @@
 		A809A82330401F4A00FA41AC /* IngrediaTests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = IngrediaTests;
+			sourceTree = "<group>";
+		};
+		A8BAE7D730CFB1A5004988CF /* IngrediaMetaInternal */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = IngrediaMetaInternal;
+			sourceTree = "<group>";
+		};
+		A8BAE7E730CFB1B2004988CF /* IngrediaMetaTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = IngrediaMetaTests;
+			sourceTree = "<group>";
+		};
+		A8BAE7EE30CFB1E8004988CF /* MetaIntegration */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				DE9A6FA624FBE1FDDF4ABBB5 /* Exceptions for "MetaIntegration" folder in "IngrediaMetaInternal" target */,
+				64D773C172D4EDC25738E206 /* Exceptions for "MetaIntegration" folder in "IngrediaGlassesPilot" target */,
+			);
+			path = MetaIntegration;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -49,6 +108,35 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		A80F500B30CFBB69002DA826 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D8C031FC9A515E1CD6DE04F8 /* MWDATCore in Frameworks */,
+				E154182A086BB1C82FEC01E1 /* MWDATCamera in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A8BAE7D330CFB1A5004988CF /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				FC09698B92A4DCF041D37143 /* MWDATCore in Frameworks */,
+				ED727DC8706C8F49AEB47AA2 /* MWDATCamera in Frameworks */,
+				471BD0AC175772BE0F5E5536 /* MWDATMockDevice in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A8BAE7E330CFB1B2004988CF /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B97846F2DE5CEC83420ECD05 /* MWDATCore in Frameworks */,
+				2AF656B3A9F410DDA97EA172 /* MWDATCamera in Frameworks */,
+				A3006E97D3D66AEF820749BD /* MWDATMockDevice in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -57,7 +145,10 @@
 			children = (
 				A809A7B3304011AB00FA41AC /* Ingredia */,
 				A809A82330401F4A00FA41AC /* IngrediaTests */,
+				A8BAE7D730CFB1A5004988CF /* IngrediaMetaInternal */,
+				A8BAE7E730CFB1B2004988CF /* IngrediaMetaTests */,
 				A809A7B2304011AB00FA41AC /* Products */,
+				A8BAE7EE30CFB1E8004988CF /* MetaIntegration */,
 			);
 			sourceTree = "<group>";
 		};
@@ -66,6 +157,9 @@
 			children = (
 				A809A7B1304011AB00FA41AC /* Ingredia.app */,
 				A809A82230401F4A00FA41AC /* IngrediaTests.xctest */,
+				A8BAE7D630CFB1A5004988CF /* IngrediaMetaInternal.app */,
+				A8BAE7E630CFB1B2004988CF /* IngrediaMetaTests.xctest */,
+				A80F500E30CFBB69002DA826 /* IngrediaGlassesPilot.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -89,8 +183,6 @@
 				A809A7B3304011AB00FA41AC /* Ingredia */,
 			);
 			name = Ingredia;
-			packageProductDependencies = (
-			);
 			productName = Ingredia;
 			productReference = A809A7B1304011AB00FA41AC /* Ingredia.app */;
 			productType = "com.apple.product-type.application";
@@ -112,10 +204,86 @@
 				A809A82330401F4A00FA41AC /* IngrediaTests */,
 			);
 			name = IngrediaTests;
-			packageProductDependencies = (
-			);
 			productName = IngrediaTests;
 			productReference = A809A82230401F4A00FA41AC /* IngrediaTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		A80F500D30CFBB69002DA826 /* IngrediaGlassesPilot */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A80F501630CFBB6B002DA826 /* Build configuration list for PBXNativeTarget "IngrediaGlassesPilot" */;
+			buildPhases = (
+				A80F500A30CFBB69002DA826 /* Sources */,
+				A80F500B30CFBB69002DA826 /* Frameworks */,
+				A80F500C30CFBB69002DA826 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				A809A7B3304011AB00FA41AC /* Ingredia */,
+				A8BAE7EE30CFB1E8004988CF /* MetaIntegration */,
+			);
+			name = IngrediaGlassesPilot;
+			packageProductDependencies = (
+				8AAC46AF55E1C11821ADA964 /* MWDATCore */,
+				FF474F64AC16B0AC3E3DE5E8 /* MWDATCamera */,
+			);
+			productName = IngrediaGlassesPilot;
+			productReference = A80F500E30CFBB69002DA826 /* IngrediaGlassesPilot.app */;
+			productType = "com.apple.product-type.application";
+		};
+		A8BAE7D530CFB1A5004988CF /* IngrediaMetaInternal */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A8BAE7DE30CFB1A9004988CF /* Build configuration list for PBXNativeTarget "IngrediaMetaInternal" */;
+			buildPhases = (
+				A8BAE7D230CFB1A5004988CF /* Sources */,
+				A8BAE7D330CFB1A5004988CF /* Frameworks */,
+				A8BAE7D430CFB1A5004988CF /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				A809A7B3304011AB00FA41AC /* Ingredia */,
+				A8BAE7EE30CFB1E8004988CF /* MetaIntegration */,
+			);
+			name = IngrediaMetaInternal;
+			packageProductDependencies = (
+				7AB907662A2D10A2F048CD37 /* MWDATCore */,
+				78313C8971E5A768964401D2 /* MWDATCamera */,
+				7C754F28FA03A9D805B61964 /* MWDATMockDevice */,
+			);
+			productName = IngrediaMetaInternal;
+			productReference = A8BAE7D630CFB1A5004988CF /* IngrediaMetaInternal.app */;
+			productType = "com.apple.product-type.application";
+		};
+		A8BAE7E530CFB1B2004988CF /* IngrediaMetaTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A8BAE7EA30CFB1B2004988CF /* Build configuration list for PBXNativeTarget "IngrediaMetaTests" */;
+			buildPhases = (
+				A8BAE7E230CFB1B2004988CF /* Sources */,
+				A8BAE7E330CFB1B2004988CF /* Frameworks */,
+				A8BAE7E430CFB1B2004988CF /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				C698646CDB574BAD0D2EEECD /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				A809A82330401F4A00FA41AC /* IngrediaTests */,
+				A8BAE7E730CFB1B2004988CF /* IngrediaMetaTests */,
+			);
+			name = IngrediaMetaTests;
+			packageProductDependencies = (
+				7AB907662A2D10A2F048CD37 /* MWDATCore */,
+				78313C8971E5A768964401D2 /* MWDATCamera */,
+				7C754F28FA03A9D805B61964 /* MWDATMockDevice */,
+			);
+			productName = IngrediaMetaTests;
+			productReference = A8BAE7E630CFB1B2004988CF /* IngrediaMetaTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
 /* End PBXNativeTarget section */
@@ -125,7 +293,7 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
-				LastSwiftUpdateCheck = 2660;
+				LastSwiftUpdateCheck = 2720;
 				LastUpgradeCheck = 2660;
 				TargetAttributes = {
 					A809A7B0304011AB00FA41AC = {
@@ -134,6 +302,15 @@
 					A809A82130401F4A00FA41AC = {
 						CreatedOnToolsVersion = 26.6;
 						TestTargetID = A809A7B0304011AB00FA41AC;
+					};
+					A80F500D30CFBB69002DA826 = {
+						CreatedOnToolsVersion = 27.2;
+					};
+					A8BAE7D530CFB1A5004988CF = {
+						CreatedOnToolsVersion = 27.2;
+					};
+					A8BAE7E530CFB1B2004988CF = {
+						CreatedOnToolsVersion = 27.2;
 					};
 				};
 			};
@@ -146,6 +323,9 @@
 			);
 			mainGroup = A809A7A8304011AB00FA41AC;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				5894A2F5BC24ECFC841B9FE1 /* XCRemoteSwiftPackageReference "meta-wearables-dat-ios" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = A809A7B2304011AB00FA41AC /* Products */;
 			projectDirPath = "";
@@ -153,6 +333,9 @@
 			targets = (
 				A809A7B0304011AB00FA41AC /* Ingredia */,
 				A809A82130401F4A00FA41AC /* IngrediaTests */,
+				A8BAE7D530CFB1A5004988CF /* IngrediaMetaInternal */,
+				A8BAE7E530CFB1B2004988CF /* IngrediaMetaTests */,
+				A80F500D30CFBB69002DA826 /* IngrediaGlassesPilot */,
 			);
 		};
 /* End PBXProject section */
@@ -166,6 +349,27 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		A809A82030401F4A00FA41AC /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A80F500C30CFBB69002DA826 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A8BAE7D430CFB1A5004988CF /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A8BAE7E430CFB1B2004988CF /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -189,6 +393,27 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		A80F500A30CFBB69002DA826 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A8BAE7D230CFB1A5004988CF /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A8BAE7E230CFB1B2004988CF /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -196,6 +421,12 @@
 			isa = PBXTargetDependency;
 			target = A809A7B0304011AB00FA41AC /* Ingredia */;
 			targetProxy = A809A82630401F4A00FA41AC /* PBXContainerItemProxy */;
+		};
+		C698646CDB574BAD0D2EEECD /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = IngrediaMetaInternal;
+			target = A8BAE7D530CFB1A5004988CF /* IngrediaMetaInternal */;
+			targetProxy = 293DB1FB589EBB7DA7FE2532 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -327,7 +558,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 7;
+				CURRENT_PROJECT_VERSION = 8;
 				DEVELOPMENT_TEAM = 4LR68777XL;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -341,7 +572,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.3;
+				MARKETING_VERSION = 1.4;
 				PRODUCT_BUNDLE_IDENTIFIER = com.terjemoe.Ingredia;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
@@ -364,7 +595,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 7;
+				CURRENT_PROJECT_VERSION = 8;
 				DEVELOPMENT_TEAM = 4LR68777XL;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -378,7 +609,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.3;
+				MARKETING_VERSION = 1.4;
 				PRODUCT_BUNDLE_IDENTIFIER = com.terjemoe.Ingredia;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
@@ -445,6 +676,495 @@
 			};
 			name = Release;
 		};
+		A80F501730CFBB6B002DA826 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = MetaIntegration/IngrediaMetaInternal.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 9;
+				DEVELOPMENT_TEAM = 4LR68777XL;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_PREVIEWS = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = MetaPilot/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Ingredia;
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphonesimulator*]" = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphoneos*]" = UIStatusBarStyleDefault;
+				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphonesimulator*]" = UIStatusBarStyleDefault;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.5;
+				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
+				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
+				MACOSX_DEPLOYMENT_TARGET = 27.2;
+				MARKETING_VERSION = 1.4.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.terjemoe.Ingredia;
+				PRODUCT_MODULE_NAME = Ingredia;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				SDKROOT = auto;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) INGREDIA_GLASSES_INTERNAL INGREDIA_META_SDK INGREDIA_GLASSES_PILOT";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				XROS_DEPLOYMENT_TARGET = 27.2;
+			};
+			name = Debug;
+		};
+		A80F501830CFBB6B002DA826 /* GlassesInternal */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = MetaIntegration/IngrediaMetaInternal.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 9;
+				DEVELOPMENT_TEAM = 4LR68777XL;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_PREVIEWS = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = MetaPilot/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Ingredia;
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphonesimulator*]" = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphoneos*]" = UIStatusBarStyleDefault;
+				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphonesimulator*]" = UIStatusBarStyleDefault;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.5;
+				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
+				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
+				MACOSX_DEPLOYMENT_TARGET = 27.2;
+				MARKETING_VERSION = 1.4.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.terjemoe.Ingredia;
+				PRODUCT_MODULE_NAME = Ingredia;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				SDKROOT = auto;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) INGREDIA_GLASSES_INTERNAL INGREDIA_META_SDK INGREDIA_GLASSES_PILOT";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				XROS_DEPLOYMENT_TARGET = 27.2;
+			};
+			name = GlassesInternal;
+		};
+		A80F501930CFBB6B002DA826 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = MetaIntegration/IngrediaMetaInternal.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 9;
+				DEVELOPMENT_TEAM = 4LR68777XL;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_PREVIEWS = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = MetaPilot/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Ingredia;
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphonesimulator*]" = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphoneos*]" = UIStatusBarStyleDefault;
+				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphonesimulator*]" = UIStatusBarStyleDefault;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.5;
+				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
+				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
+				MACOSX_DEPLOYMENT_TARGET = 27.2;
+				MARKETING_VERSION = 1.4.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.terjemoe.Ingredia;
+				PRODUCT_MODULE_NAME = Ingredia;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				SDKROOT = auto;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) INGREDIA_GLASSES_INTERNAL INGREDIA_META_SDK INGREDIA_GLASSES_PILOT";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				XROS_DEPLOYMENT_TARGET = 27.2;
+			};
+			name = Release;
+		};
+		A8BAE7DF30CFB1A9004988CF /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = MetaIntegration/IngrediaMetaInternal.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 8;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_PREVIEWS = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = MetaIntegration/Info.plist;
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphoneos*]" = UIStatusBarStyleDefault;
+				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphonesimulator*]" = UIStatusBarStyleDefault;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.5;
+				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
+				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
+				MACOSX_DEPLOYMENT_TARGET = 27.2;
+				MARKETING_VERSION = 1.4;
+				PRODUCT_BUNDLE_IDENTIFIER = com.terjemoe.Ingredia;
+				PRODUCT_MODULE_NAME = Ingredia;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				SDKROOT = auto;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG INGREDIA_GLASSES_INTERNAL INGREDIA_META_SDK $(inherited)";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2,7";
+				XROS_DEPLOYMENT_TARGET = 27.2;
+			};
+			name = Debug;
+		};
+		A8BAE7E030CFB1A9004988CF /* GlassesInternal */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = MetaIntegration/IngrediaMetaInternal.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 8;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_PREVIEWS = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = MetaIntegration/Info.plist;
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphoneos*]" = UIStatusBarStyleDefault;
+				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphonesimulator*]" = UIStatusBarStyleDefault;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.5;
+				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
+				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
+				MACOSX_DEPLOYMENT_TARGET = 27.2;
+				MARKETING_VERSION = 1.4;
+				PRODUCT_BUNDLE_IDENTIFIER = com.terjemoe.Ingredia;
+				PRODUCT_MODULE_NAME = Ingredia;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				SDKROOT = auto;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG INGREDIA_GLASSES_INTERNAL INGREDIA_META_SDK $(inherited)";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2,7";
+				XROS_DEPLOYMENT_TARGET = 27.2;
+			};
+			name = GlassesInternal;
+		};
+		A8BAE7E130CFB1A9004988CF /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = MetaIntegration/IngrediaMetaInternal.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 8;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_PREVIEWS = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = MetaIntegration/Info.plist;
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphoneos*]" = UIStatusBarStyleDefault;
+				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphonesimulator*]" = UIStatusBarStyleDefault;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.5;
+				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
+				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
+				MACOSX_DEPLOYMENT_TARGET = 27.2;
+				MARKETING_VERSION = 1.4;
+				PRODUCT_BUNDLE_IDENTIFIER = com.terjemoe.Ingredia;
+				PRODUCT_MODULE_NAME = Ingredia;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				SDKROOT = auto;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG INGREDIA_GLASSES_INTERNAL INGREDIA_META_SDK $(inherited)";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2,7";
+				XROS_DEPLOYMENT_TARGET = 27.2;
+			};
+			name = Release;
+		};
+		A8BAE7EB30CFB1B2004988CF /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.5;
+				MACOSX_DEPLOYMENT_TARGET = 27.2;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.terjemoe.IngrediaMetaTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = auto;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG INGREDIA_GLASSES_INTERNAL INGREDIA_META_SDK $(inherited)";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2,7";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/IngrediaMetaInternal.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/IngrediaMetaInternal";
+				XROS_DEPLOYMENT_TARGET = 27.2;
+			};
+			name = Debug;
+		};
+		A8BAE7EC30CFB1B2004988CF /* GlassesInternal */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.5;
+				MACOSX_DEPLOYMENT_TARGET = 27.2;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.terjemoe.IngrediaMetaTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = auto;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG INGREDIA_GLASSES_INTERNAL INGREDIA_META_SDK $(inherited)";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2,7";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/IngrediaMetaInternal.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/IngrediaMetaInternal";
+				XROS_DEPLOYMENT_TARGET = 27.2;
+			};
+			name = GlassesInternal;
+		};
+		A8BAE7ED30CFB1B2004988CF /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.5;
+				MACOSX_DEPLOYMENT_TARGET = 27.2;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.terjemoe.IngrediaMetaTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = auto;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG INGREDIA_GLASSES_INTERNAL INGREDIA_META_SDK $(inherited)";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2,7";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/IngrediaMetaInternal.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/IngrediaMetaInternal";
+				XROS_DEPLOYMENT_TARGET = 27.2;
+			};
+			name = Release;
+		};
+		C0D300000000000000000001 /* GlassesInternal */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = 4LR68777XL;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.5;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG INGREDIA_GLASSES_INTERNAL $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = GlassesInternal;
+		};
+		C0D300000000000000000002 /* GlassesInternal */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 8;
+				DEVELOPMENT_TEAM = 4LR68777XL;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSCameraUsageDescription = "Ingredia bruker kameraet til å skanne strekkoder på matvarer.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.4;
+				PRODUCT_BUNDLE_IDENTIFIER = com.terjemoe.Ingredia;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = GlassesInternal;
+		};
+		C0D300000000000000000003 /* GlassesInternal */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 4LR68777XL;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.terjemoe.IngrediaTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Ingredia.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Ingredia";
+			};
+			name = GlassesInternal;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -452,6 +1172,7 @@
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				A809A7BA304011AC00FA41AC /* Debug */,
+				C0D300000000000000000001 /* GlassesInternal */,
 				A809A7BB304011AC00FA41AC /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
@@ -461,6 +1182,7 @@
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				A809A7BD304011AC00FA41AC /* Debug */,
+				C0D300000000000000000002 /* GlassesInternal */,
 				A809A7BE304011AC00FA41AC /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
@@ -470,12 +1192,82 @@
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				A809A82930401F4A00FA41AC /* Debug */,
+				C0D300000000000000000003 /* GlassesInternal */,
 				A809A82A30401F4A00FA41AC /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
+		A80F501630CFBB6B002DA826 /* Build configuration list for PBXNativeTarget "IngrediaGlassesPilot" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A80F501730CFBB6B002DA826 /* Debug */,
+				A80F501830CFBB6B002DA826 /* GlassesInternal */,
+				A80F501930CFBB6B002DA826 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A8BAE7DE30CFB1A9004988CF /* Build configuration list for PBXNativeTarget "IngrediaMetaInternal" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A8BAE7DF30CFB1A9004988CF /* Debug */,
+				A8BAE7E030CFB1A9004988CF /* GlassesInternal */,
+				A8BAE7E130CFB1A9004988CF /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A8BAE7EA30CFB1B2004988CF /* Build configuration list for PBXNativeTarget "IngrediaMetaTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A8BAE7EB30CFB1B2004988CF /* Debug */,
+				A8BAE7EC30CFB1B2004988CF /* GlassesInternal */,
+				A8BAE7ED30CFB1B2004988CF /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		5894A2F5BC24ECFC841B9FE1 /* XCRemoteSwiftPackageReference "meta-wearables-dat-ios" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/meta/meta-wearables-dat-ios.git";
+			requirement = {
+				kind = exactVersion;
+				version = 1.1.1;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		78313C8971E5A768964401D2 /* MWDATCamera */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 5894A2F5BC24ECFC841B9FE1 /* XCRemoteSwiftPackageReference "meta-wearables-dat-ios" */;
+			productName = MWDATCamera;
+		};
+		7AB907662A2D10A2F048CD37 /* MWDATCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 5894A2F5BC24ECFC841B9FE1 /* XCRemoteSwiftPackageReference "meta-wearables-dat-ios" */;
+			productName = MWDATCore;
+		};
+		7C754F28FA03A9D805B61964 /* MWDATMockDevice */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 5894A2F5BC24ECFC841B9FE1 /* XCRemoteSwiftPackageReference "meta-wearables-dat-ios" */;
+			productName = MWDATMockDevice;
+		};
+		8AAC46AF55E1C11821ADA964 /* MWDATCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 5894A2F5BC24ECFC841B9FE1 /* XCRemoteSwiftPackageReference "meta-wearables-dat-ios" */;
+			productName = MWDATCore;
+		};
+		FF474F64AC16B0AC3E3DE5E8 /* MWDATCamera */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 5894A2F5BC24ECFC841B9FE1 /* XCRemoteSwiftPackageReference "meta-wearables-dat-ios" */;
+			productName = MWDATCamera;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = A809A7A9304011AB00FA41AC /* Project object */;
 }

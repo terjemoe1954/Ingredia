@@ -63,7 +63,8 @@ final class ProductLookupAggregator {
         categoryNames: [String],
         excludingBarcode barcode: String,
         limitPerCategory: Int = 12,
-        maxResults: Int = 36
+        maxResults: Int = 36,
+        needsMoreCandidates: (([ProviderProductRecord]) -> Bool)? = nil
     ) async throws -> [ScannedProduct] {
         guard maxResults > 0 else {
             return []
@@ -82,12 +83,23 @@ final class ProductLookupAggregator {
 
         for provider in providers {
             do {
-                let records = try await provider.fetchAlternativeCandidateRecords(
-                    categoryNames: normalizedCategoryNames,
-                    excludingBarcode: barcode,
-                    limitPerCategory: normalizedLimitPerCategory,
-                    maxResults: maxResults
-                )
+                let records: [ProviderProductRecord]
+                if let needsMoreCandidates {
+                    records = try await provider.fetchAlternativeCandidateRecords(
+                        categoryNames: normalizedCategoryNames,
+                        excludingBarcode: barcode,
+                        limitPerCategory: normalizedLimitPerCategory,
+                        maxResults: maxResults,
+                        needsMoreCandidates: needsMoreCandidates
+                    )
+                } else {
+                    records = try await provider.fetchAlternativeCandidateRecords(
+                        categoryNames: normalizedCategoryNames,
+                        excludingBarcode: barcode,
+                        limitPerCategory: normalizedLimitPerCategory,
+                        maxResults: maxResults
+                    )
+                }
 
                 for record in records {
                     let candidate = record.asScannedProduct()
@@ -136,6 +148,7 @@ final class ProductLookupAggregator {
             ingredientsText: preferredLongerString(lhs.ingredientsText, rhs.ingredientsText, fallback: preferred.ingredientsText),
             allergens: ProductTagFormatting.normalizedTags(lhs.allergens + rhs.allergens),
             traces: ProductTagFormatting.normalizedTags(lhs.traces + rhs.traces),
+            declaredAbsentAllergens: lhs.declaredAbsentAllergens ?? rhs.declaredAbsentAllergens,
             categoryLabels: ProductCategoryMatching.uniqueLabels(lhs.categoryLabels + rhs.categoryLabels),
             imageURLString: preferredImageURLString(lhs.imageURLString, rhs.imageURLString, fallback: preferred.imageURLString),
             lastModifiedAt: [lhs.lastModifiedAt, rhs.lastModifiedAt].compactMap { $0 }.max() ?? secondary.lastModifiedAt
@@ -211,7 +224,7 @@ final class ProductLookupAggregator {
             return 90
         case .timedOut:
             return 80
-        case .serverIssue:
+        case .serverIssue, .serviceUnavailable:
             return 70
         case .dataSourceUnauthorized:
             return 60

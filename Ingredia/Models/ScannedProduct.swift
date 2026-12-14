@@ -12,6 +12,7 @@ final class ScannedProduct {
     var ingredientsText: String
     var allergens: [String]
     var traces: [String]
+    var declaredAbsentAllergens: [String]?
     var categoryLabels: [String]
     var imageURLString: String?
     var lastModifiedAt: Date?
@@ -27,6 +28,7 @@ final class ScannedProduct {
         ingredientsText: String = "",
         allergens: [String] = [],
         traces: [String] = [],
+        declaredAbsentAllergens: [String]? = nil,
         categoryLabels: [String] = [],
         imageURLString: String? = nil,
         lastModifiedAt: Date? = nil,
@@ -41,6 +43,7 @@ final class ScannedProduct {
         self.ingredientsText = ingredientsText
         self.allergens = allergens
         self.traces = traces
+        self.declaredAbsentAllergens = declaredAbsentAllergens
         self.categoryLabels = categoryLabels
         self.imageURLString = ProductDataCompleteness.normalizedHTTPURLString(imageURLString)
         self.lastModifiedAt = lastModifiedAt
@@ -80,6 +83,7 @@ final class ScannedProduct {
         ingredientsText = product.ingredientsText
         allergens = product.allergens
         traces = product.traces
+        declaredAbsentAllergens = product.declaredAbsentAllergens
         categoryLabels = product.categoryLabels
         imageURLString = ProductDataCompleteness.normalizedHTTPURLString(product.imageURLString)
         lastModifiedAt = product.lastModifiedAt
@@ -97,6 +101,7 @@ final class ScannedProduct {
             ingredientsText: ingredientsText,
             allergens: allergens,
             traces: traces,
+            declaredAbsentAllergens: declaredAbsentAllergens,
             categoryLabels: categoryLabels,
             imageURLString: imageURLString,
             lastModifiedAt: lastModifiedAt,

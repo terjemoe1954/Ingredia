@@ -12,11 +12,24 @@ struct ProductResultView: View {
 
     let product: ScannedProduct
     let profile: UserProfile?
+    let showsAlternatives: Bool
+    let showsGlassesSpeech: Bool
+
+    init(product: ScannedProduct, profile: UserProfile?, showsAlternatives: Bool = true, showsGlassesSpeech: Bool = false) {
+        self.product = product
+        self.profile = profile
+        self.showsAlternatives = showsAlternatives
+        self.showsGlassesSpeech = showsGlassesSpeech
+    }
 
     @State private var isLoadingAlternatives = false
     @State private var alternativesErrorMessage: String?
     @State private var alternativeOutcome: AlternativeLookupOutcome?
     @State private var selectedAlternativeProduct: ScannedProduct?
+    #if INGREDIA_GLASSES_INTERNAL
+    @Environment(\.scenePhase) private var scenePhase
+    @State private var glassesSpeech = GlassesSpeechController()
+    #endif
     @ScaledMetric(relativeTo: .body) private var productImageSize: CGFloat = 96
 
     private var productAssessment: ProductSafetyAssessment {
@@ -37,12 +50,25 @@ struct ProductResultView: View {
                 }
 
                 Section(AppText.text(.assessment, language: language)) {
-                    assessmentCard
+                    VStack(alignment: .leading, spacing: 16) {
+                        assessmentSummary
+                        Divider()
+                        dataQualityDetails
+                    }
+                    .padding(.vertical, 8)
                 }
 
-                Section(AppText.text(.productDataConfidence, language: language)) {
-                    dataQualityCard
+                #if INGREDIA_GLASSES_INTERNAL
+                if showsGlassesSpeech || !showsAlternatives {
+                    Section {
+                        GlassesSpeechView(text: GlassesResultMessage.text(
+                            assessment: productAssessment,
+                            hasSelectedAllergens: profile?.allergenIDs.isEmpty == false,
+                            language: language
+                        ), language: language, speech: glassesSpeech)
+                    }
                 }
+                #endif
 
                 if !result.findings.isEmpty {
                     Section(AppText.text(.profileMatches, language: language)) {
@@ -52,64 +78,67 @@ struct ProductResultView: View {
                     }
                 }
 
-                Section(AppText.text(.betterAlternatives, language: language)) {
-                    if isLoadingAlternatives {
-                        ProgressView(AppText.text(.lookingForAlternatives, language: language))
-                    } else if let alternativesErrorMessage {
-                        VStack(alignment: .leading, spacing: 12) {
-                            infoMessage(alternativesErrorMessage)
+                if showsAlternatives {
+                    Section(AppText.text(.betterAlternatives, language: language)) {
+                        if isLoadingAlternatives {
+                            ProgressView(AppText.text(.lookingForAlternatives, language: language))
+                        } else if let alternativesErrorMessage {
+                            VStack(alignment: .leading, spacing: 12) {
+                                infoMessage(alternativesErrorMessage)
 
-                            Button(AppText.text(.alternativeRetry, language: language)) {
-                                Task {
-                                    await loadAlternatives()
+                                Button(AppText.text(.alternativeRetry, language: language)) {
+                                    Task {
+                                        await loadAlternatives()
+                                    }
                                 }
+                                .font(.subheadline.weight(.semibold))
                             }
-                            .font(.subheadline.weight(.semibold))
-                        }
-                    } else if let alternativeOutcome {
-                        switch alternativeOutcome {
-                        case .results(let products), .cachedResults(let products):
-                            if case .cachedResults = alternativeOutcome {
+                        } else if let alternativeOutcome {
+                            switch alternativeOutcome {
+                            case .results(let products), .cachedResults(let products):
+                                if case .cachedResults = alternativeOutcome {
+                                    infoMessage(alternativeOutcome.message(language: language))
+                                }
+
+                                Toggle(
+                                    AppText.text(.alternativeFilterHideUnknown, language: language),
+                                    isOn: $hideUnknownAlternatives
+                                )
+                                .font(.subheadline)
+
+                                HStack(alignment: .firstTextBaseline) {
+                                    Text(AppText.text(.alternativeFilterOnlyKnown, language: language))
+                                        .font(.caption)
+                                        .foregroundStyle(.secondary)
+
+                                    Spacer()
+
+                                    if !hideUnknownAlternatives {
+                                        Button(AppText.text(.alternativeResetFilters, language: language)) {
+                                            hideUnknownAlternatives = true
+                                        }
+                                        .font(.caption.weight(.semibold))
+                                    }
+                                }
+
+                                if filteredAlternatives(from: products).isEmpty {
+                                    infoMessage(AppText.text(.alternativeNoMatches, language: language))
+                                } else {
+                                    ForEach(filteredAlternatives(from: products)) { alternative in
+                                        Button {
+                                            selectedAlternativeProduct = persistViewedAlternative(alternative.product)
+                                        } label: {
+                                            AlternativeRow(alternative: alternative, language: language)
+                                        }
+                                        .buttonStyle(.plain)
+                                    }
+                                }
+                            default:
                                 infoMessage(alternativeOutcome.message(language: language))
                             }
-
-                            Toggle(
-                                AppText.text(.alternativeFilterHideUnknown, language: language),
-                                isOn: $hideUnknownAlternatives
-                            )
-                            .font(.subheadline)
-
-                            HStack(alignment: .firstTextBaseline) {
-                                Text(AppText.text(.alternativeFilterOnlyKnown, language: language))
-                                    .font(.caption)
-                                    .foregroundStyle(.secondary)
-
-                                Spacer()
-
-                                if !hideUnknownAlternatives {
-                                    Button(AppText.text(.alternativeResetFilters, language: language)) {
-                                        hideUnknownAlternatives = true
-                                    }
-                                    .font(.caption.weight(.semibold))
-                                }
-                            }
-
-                            if filteredAlternatives(from: products).isEmpty {
-                                infoMessage(AppText.text(.alternativeNoMatches, language: language))
-                            } else {
-                                ForEach(filteredAlternatives(from: products)) { alternative in
-                                    Button {
-                                        selectedAlternativeProduct = persistViewedAlternative(alternative.product)
-                                    } label: {
-                                        AlternativeRow(alternative: alternative, language: language)
-                                    }
-                                    .buttonStyle(.plain)
-                                }
-                            }
-                        default:
-                            infoMessage(alternativeOutcome.message(language: language))
                         }
                     }
+
                 }
 
                 if !product.ingredientsText.isEmpty {
@@ -137,10 +166,6 @@ struct ProductResultView: View {
                 }
 
                 Section(AppText.text(.importantToCheck, language: language)) {
-                    Text(result.note)
-                        .font(.body)
-                        .foregroundStyle(.primary)
-
                     Text(AppText.text(.advisoryDisclaimer, language: language))
                         .font(.footnote)
                         .foregroundStyle(.secondary)
@@ -151,6 +176,16 @@ struct ProductResultView: View {
                 }
             }
             .navigationTitle(AppText.text(.product, language: language))
+            #if INGREDIA_GLASSES_INTERNAL
+            .task {
+                if showsGlassesSpeech || !showsAlternatives { glassesSpeech.startObserving() }
+            }
+            .onChange(of: scenePhase) { _, phase in
+                if phase != .active { glassesSpeech.stop() }
+            }
+            .onChange(of: selectedLanguage) { _, _ in glassesSpeech.stop() }
+            .onDisappear { glassesSpeech.endObserving() }
+            #endif
             .navigationBarTitleDisplayMode(.inline)
             .navigationDestination(item: $selectedAlternativeProduct) { selectedProduct in
                 ProductResultView(product: selectedProduct, profile: profile)
@@ -168,6 +203,7 @@ struct ProductResultView: View {
 
     @MainActor
     private func loadAlternatives() async {
+        guard showsAlternatives else { return }
         isLoadingAlternatives = true
         alternativesErrorMessage = nil
         alternativeOutcome = nil
@@ -317,12 +353,13 @@ struct ProductResultView: View {
         .accessibilityHidden(true)
     }
 
-    private var assessmentCard: some View {
-        VStack(alignment: .leading, spacing: 12) {
+    private var assessmentSummary: some View {
+        let assessmentColor = result.level == .unknown ? Color.orange : result.level.color
+        return VStack(alignment: .leading, spacing: 12) {
             HStack(spacing: 12) {
                 Image(systemName: result.level.systemImage)
                     .font(.title2.weight(.bold))
-                    .foregroundStyle(result.level.color)
+                    .foregroundStyle(assessmentColor)
 
                 Text(result.level.title(language: language))
                     .font(.title3.weight(.bold))
@@ -336,7 +373,7 @@ struct ProductResultView: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(
             RoundedRectangle(cornerRadius: 20, style: .continuous)
-                .fill(result.level.color.opacity(0.12))
+                .fill(assessmentColor.opacity(0.12))
         )
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(
@@ -374,10 +411,15 @@ struct ProductResultView: View {
             .accessibilityElement(children: .combine)
     }
 
-    private var dataQualityCard: some View {
+    private var dataQualityDetails: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text(productAssessment.dataQuality.title(language: language))
-                .font(.headline)
+            VStack(alignment: .leading, spacing: 4) {
+                Text(AppText.text(.productDataConfidence, language: language))
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(.secondary)
+                Text(productAssessment.dataQuality.title(language: language))
+                    .font(.headline)
+            }
 
             Text(productAssessment.dataQuality.detail(language: language))
                 .font(.subheadline)
@@ -413,25 +455,6 @@ struct ProductResultView: View {
                 }
             }
         }
-        .padding(16)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(
-            RoundedRectangle(cornerRadius: 20, style: .continuous)
-                .fill(Color(.secondarySystemGroupedBackground))
-        )
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(
-            [
-                AppText.text(.productDataConfidence, language: language),
-                productAssessment.dataQuality.title(language: language),
-                productAssessment.dataQuality.detail(language: language),
-                AppText.text(.sourceTrust, language: language),
-                product.sourceTrustLevel.title(language: language),
-                AppText.text(.productDataUpdated, language: language),
-                product.lastModifiedAt?.formatted(date: .abbreviated, time: .omitted)
-                ?? AppText.text(.productDataUpdatedUnavailable, language: language)
-            ].joined(separator: ", ")
-        )
     }
 
     private var hasLimitedProductData: Bool {
@@ -486,12 +509,29 @@ private struct AlternativeRow: View {
                 safetyChip
             }
 
+            VStack(alignment: .leading, spacing: 4) {
+                ForEach(sourceDetails, id: \.key) { detail in
+                    let title = AppText.text(detail.key, language: language)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(title)
+                            .font(.caption.weight(.semibold))
+                            .foregroundStyle(.secondary)
+                        Text(detail.value)
+                            .font(.subheadline)
+                            .monospacedDigit()
+                    }
+                }
+            }
+            .padding(.vertical, 3)
+
             if let topFinding = alternative.assessment.result.findings.first {
                 Text(topFinding.reason)
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
             } else {
-                Text(AppText.text(.noRegisteredConflictsInAvailableData, language: language))
+                Text(alternative.assessment.result.level == .unknown
+                     ? alternative.assessment.result.note
+                     : AppText.text(.noRegisteredConflictsInAvailableData, language: language))
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
             }
@@ -533,6 +573,7 @@ private struct AlternativeRow: View {
                 "\(AppText.text(.sourceTrust, language: language)): \(alternative.product.sourceTrustLevel.title(language: language))",
                 "\(AppText.text(.accessibilityStatus, language: language)): \(alternative.assessment.result.level.title(language: language))",
                 alternative.assessment.dataQuality.title(language: language),
+                sourceDetails.map { "\(AppText.text($0.key, language: language)): \($0.value)" }.joined(separator: ", "),
                 alternative.recommendationReasons
                     .map { AppText.text($0, language: language) }
                     .joined(separator: ", ")
@@ -541,6 +582,27 @@ private struct AlternativeRow: View {
             .joined(separator: ", ")
         )
         .accessibilityHint(AppText.text(.accessibilityOpensProduct, language: language))
+    }
+
+    private var sourceDetails: [(key: AppTextKey, value: String)] {
+        let product = alternative.product
+        var fields: [(AppTextKey, String)] = [
+            (.scannedBarcode, product.barcode),
+            (.registeredAllergens, allergenText(product.allergens)),
+            (.mayContainTracesOf, allergenText(product.traces))
+        ]
+        if product.sourceProviderIDs.contains("kassalapp") {
+            fields.append((.declaredAbsentAllergens, allergenText(product.declaredAbsentAllergens ?? [])))
+        }
+        return fields
+    }
+
+    private func allergenText(_ tags: [String]) -> String {
+        let names = ProductTagFormatting.normalizedTags(tags)
+            .map { AllergenDefinition.byID($0)?.localizedName(for: language) ?? $0 }
+        return names.isEmpty
+            ? AppText.text(.allergenInformationNotReported, language: language)
+            : names.joined(separator: ", ")
     }
 
     private var sourceBadge: some View {
@@ -573,7 +635,8 @@ private struct AlternativeRow: View {
 
     private var sourceText: String {
         alternative.isFromHistory
-        ? AppText.text(.alternativeSourceHistory, language: language)
+        ? [alternative.product.sourceProviderName, AppText.text(.alternativeSourceHistory, language: language)]
+            .joined(separator: " · ")
         : alternative.product.sourceProviderName
     }
 }

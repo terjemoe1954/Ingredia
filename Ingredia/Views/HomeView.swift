@@ -335,7 +335,7 @@ struct HomeView: View {
         lastScannedCode = code
 
         do {
-            let fetched = try await ProductLookupAggregator.shared.fetchProduct(barcode: code)
+            let fetched = try await ScanProductLookup().product(for: code)
             let fetchedBarcode = fetched.barcode
 
             let descriptor = FetchDescriptor<ScannedProduct>(

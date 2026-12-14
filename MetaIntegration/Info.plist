@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleURLTypes</key>
+    <array><dict>
+        <key>CFBundleTypeRole</key><string>Editor</string>
+        <key>CFBundleURLName</key><string>com.terjemoe.Ingredia.meta-internal</string>
+        <key>CFBundleURLSchemes</key><array><string>ingredia-meta-internal</string></array>
+    </dict></array>
+    <key>MWDAT</key>
+    <dict>
+        <key>AppLinkURLScheme</key><string>ingredia-meta-internal://</string>
+        <key>MetaAppID</key><string>0</string>
+        <key>TeamID</key><string>$(DEVELOPMENT_TEAM)</string>
+        <key>Analytics</key><dict><key>OptOut</key><true/></dict>
+    </dict>
+    <key>NSCameraUsageDescription</key><string>Ingredia bruker kameraet til å skanne strekkoder på matvarer.</string>
+    <key>NSBluetoothAlwaysUsageDescription</key><string>Ingredia kobler til smartbriller når du velger det.</string>
+    <key>NSLocalNetworkUsageDescription</key><string>Ingredia mottar kamerabilder fra smartbriller over Wi-Fi under valgt skanning.</string>
+    <key>NSBonjourServices</key><array><string>_bonjour._tcp</string></array>
+    <key>UIBackgroundModes</key><array><string>bluetooth-central</string></array>
+</dict>
+</plist>

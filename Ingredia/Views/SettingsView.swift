@@ -63,6 +63,10 @@ struct SettingsView: View {
                 }
             }
 
+            #if DEBUG
+            KassalappTestSettings(language: language)
+            #endif
+
             Section(AppText.text(.appInformation, language: language)) {
                 settingsValueRow(
                     title: AppText.text(.version, language: language),
@@ -142,3 +146,62 @@ struct SettingsView: View {
         .accessibilityElement(children: .combine)
     }
 }
+
+#if DEBUG
+private struct KassalappTestSettings: View {
+    let language: AppLanguage
+
+    @AppStorage(KassalappAPIKeyStore.simulateUnavailableKey) private var simulateUnavailable = false
+    @State private var apiKey = ""
+    @State private var hasSavedKey = false
+    @State private var keychainError = false
+
+    var body: some View {
+        Section("Kassalapp") {
+            if hasSavedKey {
+                Label(AppText.text(.kassalappKeyStored, language: language), systemImage: "checkmark.circle")
+            }
+
+            SecureField(AppText.text(.kassalappKey, language: language), text: $apiKey)
+                .textInputAutocapitalization(.never)
+                .autocorrectionDisabled()
+
+            Button(AppText.text(.kassalappKeySave, language: language)) {
+                updateKey {
+                    try KassalappAPIKeyStore.save(apiKey.trimmingCharacters(in: .whitespacesAndNewlines))
+                }
+            }
+            .disabled(apiKey.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+
+            if hasSavedKey {
+                Button(AppText.text(.kassalappKeyRemove, language: language), role: .destructive) {
+                    updateKey {
+                        try KassalappAPIKeyStore.remove()
+                        simulateUnavailable = false
+                    }
+                }
+            }
+
+            Toggle(AppText.text(.kassalappSimulate, language: language), isOn: $simulateUnavailable)
+                .disabled(!hasSavedKey)
+
+            if keychainError {
+                Text(AppText.text(.kassalappKeyError, language: language))
+                    .foregroundStyle(.red)
+            }
+        }
+        .task { updateKey {} }
+    }
+
+    private func updateKey(_ action: () throws -> Void) {
+        do {
+            try action()
+            hasSavedKey = try KassalappAPIKeyStore.read() != nil
+            apiKey = ""
+            keychainError = false
+        } catch {
+            keychainError = true
+        }
+    }
+}
+#endif

@@ -8,7 +8,7 @@ struct AllergenDefinition: Identifiable, Hashable {
 
     static let supported: [AllergenDefinition] = [
         .init(id: "milk", name: "Melk", symbol: "drop.fill",
-              keywords: ["milk", "melk", "lactose", "laktose", "whey", "myse", "casein", "kasein", "smør", "fløte"]),
+              keywords: ["milk", "melk", "lettmelk", "lactose", "laktose", "whey", "myse", "casein", "kasein", "smør", "fløte"]),
         .init(id: "gluten", name: "Gluten", symbol: "leaf.fill",
               keywords: ["gluten", "wheat", "hvete", "rye", "rug", "barley", "bygg", "oats", "havre", "spelt"]),
         .init(id: "peanuts", name: "Peanøtter", symbol: "exclamationmark.triangle.fill",

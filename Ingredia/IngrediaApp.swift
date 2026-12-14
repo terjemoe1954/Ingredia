@@ -17,7 +17,15 @@ struct IngrediaApp: App {
         .modelContainer(for: [
             UserProfile.self,
             ScannedProduct.self
-        ])
+        ], inMemory: usesInternalTestStore)
+    }
+
+    private var usesInternalTestStore: Bool {
+        #if INGREDIA_GLASSES_INTERNAL && !INGREDIA_GLASSES_PILOT
+        true
+        #else
+        false
+        #endif
     }
 
     private var language: AppLanguage {
